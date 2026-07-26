@@ -1,9 +1,9 @@
-<!DOCTYPE html><html class="dark" lang="pt"><head>
+<!DOCTYPE html><html class="dark" lang="en"><head>
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <title>Amand4May | EN</title>
-<link href="https://fonts.googleapis.com" rel="preconnect">
 <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+<link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
@@ -72,6 +72,24 @@
     color: #ff085b;
     text-decoration: underline;
   }
+
+  .timeline-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 8, 91, 0.4) transparent;
+  }
+
+  .timeline-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .timeline-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .timeline-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 8, 91, 0.4);
+    border-radius: 9999px;
+  }
 </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-primary min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary/30 selection:text-primary">
@@ -83,14 +101,9 @@
 <div class="absolute top-4 sm:top-8 left-4 sm:left-8 md:top-12 md:left-12 z-20 flex items-center gap-3 sm:gap-4 text-sm sm:text-base md:text-lg font-bold tracking-widest uppercase">
 <a class="text-primary/40 hover:text-primary transition-colors hover:drop-shadow-[0_0_10px_rgba(255,8,91,0.8)]" href="./index.html">PT</a>
 <span class="text-primary/40">|</span>
-<span class="text-primary drop-shadow-[0_0_10px_rgba(255,8,91,0.8)]">EN</span>
+<a class="text-primary drop-shadow-[0_0_10px_rgba(255,8,91,0.8)]" href="./En-index.html">EN</a>
 </div>
-<div class="absolute top-4 sm:top-8 right-4 sm:right-8 md:top-12 md:right-12 z-20 inline-flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary text-xs sm:text-sm font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(255,8,91,0.2)]">
-<span class="relative flex h-3 w-3">
-<span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-</span>
-    Available</div>
+<!-- Home / Hero -->
 <main class="flex-1 w-full mx-auto flex flex-col md:flex-row items-end justify-between relative z-10 min-h-screen px-4 sm:px-8 md:px-12 pb-12 sm:pb-16 md:pb-24 pt-24 sm:pt-28 md:pt-32">
 <div class="flex flex-col items-start w-full md:w-1/3 gap-6 sm:gap-8 md:pl-12">
 <div class="w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 rounded-full bg-cover bg-center border-4 border-primary/40 ring-4 ring-primary/20 shadow-[0_0_40px_rgba(255,8,91,0.5)]" data-alt="Amanda May Portrait" style="background-image: url(./pics/amanda.jpg);">
@@ -101,12 +114,12 @@
         May.
     </h1>
 <div class="flex flex-col gap-4 pb-2">
-<a class="text-primary/50 hover:text-primary hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300"  target="_blank" href="https://github.com/Amand4May">
+<a class="text-primary/50 hover:text-primary hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300" target="_blank" href="https://github.com/Amand4May">
 <svg aria-hidden="true" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24">
 <path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
 </svg>
 </a>
-<a class="text-primary/50 hover:text-primary hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300"  target="_blank" href="https://www.linkedin.com/in/amand4may/">
+<a class="text-primary/50 hover:text-primary hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300" target="_blank" href="https://www.linkedin.com/in/amand4may/">
 <svg aria-hidden="true" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24">
 <path clip-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill-rule="evenodd"></path>
 </svg>
@@ -117,6 +130,9 @@
 <div class="flex flex-col items-end w-full md:w-2/3 gap-3 sm:gap-4 md:gap-8 mt-12 sm:mt-14 md:mt-0 md:pr-12">
 <a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-transparent bg-clip-text bg-primary/20 stroke-primary hover:text-primary transition-all duration-300 hover:scale-105 origin-right" href="#sobre" style="-webkit-text-stroke: 2px rgb(255, 8, 91);">
             ABOUT
+        </a>
+<a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-primary hover:text-white hover:drop-shadow-[0_0_30px_rgba(255,8,91,0.8)] transition-all duration-300 hover:scale-105 origin-right" href="#trajetoria">
+            JOURNEY
         </a>
 <a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-primary hover:text-white hover:drop-shadow-[0_0_30px_rgba(255,8,91,0.8)] transition-all duration-300 hover:scale-105 origin-right" href="#projetos">
             PROJECTS
@@ -134,6 +150,7 @@
 </span>
 </a>
 </main>
+<!-- About me -->
 <section id="sobre" class="relative z-10 w-full px-4 sm:px-8 md:px-12 pb-16 sm:pb-20 md:pb-24 lg:pb-28 pt-4 sm:pt-6 md:pt-10">
 <div class="max-w-6xl mx-auto reveal-card border border-primary/35 bg-[#fff7f9]/70 dark:bg-[#2f121d]/80 backdrop-blur-xl shadow-[0_0_40px_rgba(255,8,91,0.18)] rounded-lg sm:rounded-2xl md:rounded-[1.5rem] overflow-hidden">
 <div class="grid md:grid-cols-[0.9fr_1.1fr] gap-0">
@@ -141,14 +158,13 @@
 <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/70">About me</p>
 <h2 class="mt-2 sm:mt-4 text-2xl sm:text-3xl md:text-5xl font-black leading-tight uppercase text-primary">Amanda Mayumi</h2>
 <p class="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-primary/80 leading-relaxed">
-  I am 21 years old and I really enjoy technology, learning a little every day, and turning ideas into personal projects. When I'm not doing that in my free time, I like drawing, playing competitive games, learning about the universe, or discovering new technology.
-</p>
+  I am 21 years old, passionate about technology and learning something new every day, turning ideas into personal projects. In my free time, I enjoy drawing, competitive gaming, learning about the mysteries of the universe, or exploring new technologies.</p>
 </div>
 <div class="p-5 sm:p-8 md:p-10 flex flex-col justify-between gap-6 sm:gap-8">
 <div>
 <p class="text-sm uppercase tracking-[0.25em] text-primary/60 font-bold">Professionally</p>
 <div class="mt-4 rounded-2xl border border-primary/20 bg-background-light/60 dark:bg-background-dark/40 p-5 md:p-6 text-primary/85 leading-relaxed">
-  Computer Engineering student focused on Full Stack Software Development. I have experience building and maintaining web applications with React and Django, working across front-end and back-end. I also have experience with Python for Computer Vision and AI at <a id="maia" href="http://lince.facens.br/maia-mobilidade-aplicada-e-inteligencia-artificial/">MAIA Facens</a> and with firmware development in C/C++ for microcontrollers on the <a id="v8" href="https://lince.facens.br/v8-racing/">V8 Racing</a> team (Formula SAE). Proficient in React.js, Node.js, Java, JavaScript, HTML/CSS, and Python, I am looking for opportunities to apply logical thinking and continue growing technically in software development.
+  Computer Engineering student focused on Full Stack Web Development. Experienced in developing and maintaining web applications with React and Django, working across both front-end and back-end. Also experienced in Python for Computer Vision and AI (<a id="maia" href="http://lince.facens.br/maia-mobilidade-aplicada-e-inteligencia-artificial/">MAIA Facens</a>) and in C/C++ firmware development for microcontrollers in the <a id="v8" href="https://lince.facens.br/v8-racing/">V8 Racing</a> team (Fórmula SAE). Proficient in React.js, Node.js, Java, JavaScript, HTML/CSS, and Python, seeking opportunities to apply logical reasoning and grow technically in software development.
 </div>
 </div>
 <div class="flex flex-wrap gap-3">
@@ -160,18 +176,38 @@
 </div>
 </div>
 </section>
+<!-- Journey (horizontal timeline with scroll) -->
+<section id="trajetoria" class="relative z-10 w-full px-4 sm:px-8 md:px-12 pb-16 sm:pb-20 md:pb-24 lg:pb-28">
+<div class="max-w-6xl mx-auto reveal-card">
+<div class="flex items-end justify-between gap-4 sm:gap-6 flex-wrap mb-8 sm:mb-10 md:mb-12">
+<div>
+<p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Journey</p>
+<h2 class="mt-2 sm:mt-3 text-2xl sm:text-3xl md:text-5xl font-black uppercase text-primary">My path</h2>
+</div>
+<div class="flex items-center gap-3">
+<button type="button" id="timeline-prev" aria-label="Previous step" class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary transition-transform hover:scale-105">
+<span class="text-xl leading-none">←</span>
+</button>
+<button type="button" id="timeline-next" aria-label="Next step" class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary transition-transform hover:scale-105">
+<span class="text-xl leading-none">→</span>
+</button>
+</div>
+</div>
+<div id="timeline-track" class="timeline-scroll flex items-start overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"></div>
+</div>
+</section>
+<!-- Projects -->
 <section id="projetos" class="relative z-10 w-full px-4 sm:px-8 md:px-12 pb-16 sm:pb-20 md:pb-24 lg:pb-28">
 <div class="max-w-6xl mx-auto">
 <div class="flex items-end justify-between gap-4 sm:gap-6 flex-wrap mb-6 sm:mb-8 md:mb-10">
 <div>
 <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Projects</p>
-<h2 class="mt-2 sm:mt-3 text-2xl sm:text-3xl md:text-5xl font-black uppercase text-primary">What I built</h2>
+<h2 class="mt-2 sm:mt-3 text-2xl sm:text-3xl md:text-5xl font-black uppercase text-primary">What I've built</h2>
 </div>
-<p class="max-w-xl text-sm sm:text-base text-primary/70 leading-relaxed">Here you can see some of the projects I have worked on, both academic and personal.</p>
+<p class="max-w-xl text-sm sm:text-base text-primary/70 leading-relaxed">Here you can explore some of the projects I've worked on, ranging from academic work to personal projects.</p>
 </div>
 
-<!-- Featured Project -->
-
+<!-- Featured project -->
 <div class="reveal-card mb-8 sm:mb-10 md:mb-12 border border-primary/35 bg-[#fff7f9]/70 dark:bg-[#2f121d]/80 backdrop-blur-xl shadow-[0_0_50px_rgba(255,8,91,0.22)] rounded-lg sm:rounded-2xl md:rounded-[1.75rem] overflow-hidden">
 <div class="grid md:grid-cols-[0.95fr_1.05fr] gap-0">
 <div class="relative p-6 sm:p-8 md:p-10 border-b md:border-b-0 md:border-r border-primary/20 bg-[#120812] flex flex-col justify-center gap-3 sm:gap-4 overflow-hidden min-h-[300px] sm:min-h-[340px]">
@@ -182,8 +218,8 @@
 <span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
 </span>
-    New
-</div>
+        New
+    </div>
 <div class="relative z-10 mt-10 sm:mt-12 flex flex-col gap-3">
 <div class="flex items-center gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 backdrop-blur-sm">
 <span class="material-symbols-outlined text-primary text-2xl">folder_zip</span>
@@ -197,16 +233,16 @@
 <span class="ml-6 text-primary/50 text-xl leading-none">↓</span>
 <div class="flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/20 px-4 py-3 shadow-[0_0_25px_rgba(255,8,91,0.25)] backdrop-blur-sm">
 <span class="material-symbols-outlined text-primary text-2xl">description</span>
-<span class="text-sm sm:text-base font-bold text-primary">README generated without hallucinations</span>
+<span class="text-sm sm:text-base font-bold text-primary">Hallucination-free README generated</span>
 </div>
 </div>
 </div>
 <div class="p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between gap-5 sm:gap-6">
 <div>
-<p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Featured Project</p>
+<p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Featured project</p>
 <h3 class="mt-2 sm:mt-3 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase leading-[0.95] text-primary">AI README Generator</h3>
 <p class="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-primary/80 leading-relaxed">
-    Full-Stack application that automatically generates documentation. In <span class="font-bold text-primary">Manual Mode</span>, you describe the general idea of the project and the AI structures the document. In <span class="font-bold text-primary">RAG Mode</span> — the standout feature — you upload the repository's .zip file, and the backend scans the architecture, reads the actual files, and generates a README based on real code, without hallucinations.
+    Full-Stack application that automatically generates documentation. In <span class="font-bold text-primary">Manual Mode</span>, you describe the general idea of the project and the AI structures the document. In <span class="font-bold text-primary">RAG Mode</span>, the differentiator is that you upload the repository .zip and the backend scans the architecture, reads actual files, and generates a code-based README with zero hallucinations.
 </p>
 </div>
 <div class="flex flex-wrap gap-2 sm:gap-3">
@@ -217,8 +253,8 @@
 <span class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-primary/30 bg-primary/10 text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">Vercel · Render</span>
 </div>
 <div class="flex flex-col sm:flex-row gap-3">
-<a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] text-sm shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.02] transition-transform" href="https://lnkd.in/dd2ny9iN" target="_blank" rel="noreferrer">
-<span>Try it out</span>
+<a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] text-sm shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.02] transition-transform" href="https://readme-generator-front.vercel.app/" target="_blank" rel="noreferrer">
+<span>Test now</span>
 <span>↗</span>
 </a>
 <a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-primary/30 bg-primary/10 text-primary font-bold uppercase tracking-[0.2em] text-sm hover:bg-primary/20 transition-colors" href="https://github.com/Amand4May/readme-generator-api" target="_blank" rel="noreferrer">
@@ -230,15 +266,16 @@
 </div>
 </div>
 
+<!-- Project grid (rendered via JS from the "projects" array) -->
 <div id="project-grid" class="grid gap-6 md:grid-cols-3"></div>
 </div>
 </div>
+<!-- Project modal (opens when clicking a grid card) -->
 <div id="project-modal" class="project-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/75 px-4 sm:px-6 py-6 sm:py-10 backdrop-blur-sm overflow-y-auto">
 <div class="relative w-full max-w-4xl overflow-hidden rounded-[1.75rem] border border-primary/30 bg-[#fff7f9] dark:bg-[#250f17] shadow-[0_0_60px_rgba(255,8,91,0.22)]">
 <button type="button" data-modal-close class="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary transition-transform hover:scale-105" aria-label="Close popup">
 <span class="text-2xl leading-none">×</span>
 </button>
-
 <div class="grid md:grid-cols-[1.1fr_0.9fr]">
 <div class="p-3 sm:p-4 md:p-5 border-b md:border-b-0 md:border-r border-primary/20 bg-[#120812]">
 <div class="h-48 sm:h-[22rem] md:h-[30rem] rounded-lg sm:rounded-[1.25rem] border border-primary/20 bg-[#0b0610] bg-contain bg-center bg-no-repeat" data-modal-image style="background-image: url(./pics/telainicial.jpeg);"></div>
@@ -254,20 +291,21 @@
 <div class="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-primary/75 leading-relaxed">
 <p class="font-bold uppercase tracking-[0.2em] text-primary/60">Repository</p>
 <a class="mt-2 inline-flex items-center gap-2 text-primary font-bold underline decoration-primary decoration-2 underline-offset-4 hover:decoration-primary" data-modal-repo href="#" target="_blank" rel="noreferrer">Open repository</a>
-<p class="mt-3 text-primary/60">The main image shows the full screen, and the thumbnails below let you inspect other parts of the project.</p>
+<p class="mt-3 text-primary/60">The main image shows the full screen, and the thumbnails below allow you to view other parts of the project.</p>
 </div>
 </div>
 </div>
 </div>
 </div>
 </section>
+<!-- Resume -->
 <section id="resume" class="relative z-10 w-full px-4 sm:px-8 md:px-12 pb-16 sm:pb-20 md:pb-24 lg:pb-32">
 <div class="max-w-6xl mx-auto border border-primary/25 rounded-lg sm:rounded-2xl md:rounded-[1.75rem] bg-primary/5 dark:bg-[#2a1019]/70 backdrop-blur-lg p-6 sm:p-8 md:p-10 lg:p-12 shadow-[0_0_40px_rgba(255,8,91,0.12)]">
 <div class="grid md:grid-cols-[1.1fr_0.9fr] gap-4 sm:gap-6 md:gap-8 items-start">
 <div>
 <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Resume</p>
-<h2 class="mt-3 text-2xl sm:text-3xl md:text-5xl font-black uppercase text-primary">My Resume</h2>
-<p class="mt-3 sm:mt-4 text-sm sm:text-base text-primary/75 leading-relaxed">Here you can find my resume with my experience, education, technologies, and projects that marked my journey as a developer.</p>
+<h2 class="mt-3 text-2xl sm:text-3xl md:text-5xl font-black uppercase text-primary">My resume</h2>
+<p class="mt-3 sm:mt-4 text-sm sm:text-base text-primary/75 leading-relaxed">Here you can find my resume detailing my experience, education, technologies, and projects that have marked my journey as a developer.</p>
 </div>
 <div class="flex flex-col gap-4">
 <a class="inline-flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.01] transition-transform" href="./resume.pdf" download>
@@ -280,22 +318,23 @@
 • ⚛️ React • Node.js • Django • Python<br>
 • 🤖 AI, Computer Vision & Embedded Systems<br>
 • 📁 PostgreSQL • SQL • Git • Docker • Linux<br>
-• 🏆 Honorable Mention – Brazilian Mathematics Olympiad (OBMEP)
+• 🏆 OBMEP Honorable Mention
 </div>
 </div>
 </div>
 </div>
 </section>
 <script>
+  // ===== Projects data (Grid cards) =====
   const projects = [
     {
       number: 'Project 01',
-      title: 'Lume 3D 3D Printing E-commerce',
+      title: '3D Printing E-commerce (Lume 3D)',
       image: './pics/telainicial.jpeg',
       gallery: ['./pics/telainicial.jpeg', './pics/carrinho.jpeg', './pics/login.jpeg', './pics/pagamento.jpeg', './pics/pagamentoapi.jpeg'],
-      description: 'An on-demand 3D printing e-commerce platform with product catalog, shipping calculation, checkout, and responsive design.',
+      description: 'On-demand 3D printing e-commerce platform. Features a product catalog, CEP integration for shipping calculation, checkout, and responsive design.',
       repository: 'https://github.com/Amand4May/lume3d-front',
-      repositoryLabel: 'Lume 3D on GitHub',
+      repositoryLabel: 'Lume 3D GitHub',
       tags: ['E-commerce', 'Prototype', 'React', 'TypeScript', 'Django', 'PostgreSQL'],
     },
     {
@@ -303,29 +342,79 @@
       title: 'SmartBite - IoT Pet Feeding System',
       image: './pics/smartbite.jpeg',
       gallery: ['./pics/smartbite.jpeg'],
-      description: 'A smart pet feeding management system with automatic feeder control, portion calculation, scheduling, and consumption dashboard.',
+      description: 'Web system for intelligent pet feeding management, featuring automated feeder control, portion calculation, scheduling, and consumption dashboard.',
       repository: 'https://github.com/Amand4May/smartbite-prototipo',
-      repositoryLabel: 'SmartBite on GitHub',
+      repositoryLabel: 'SmartBite GitHub',
       tags: ['Prototype', 'React', 'IoT', 'PostgreSQL', 'Python'],
     },
     {
       number: 'Project 03',
-      title: 'Aquatic Waste Collection Robot',
+      title: 'Aquatic Waste Collector Robot',
       image: './pics/robocoletor.jpeg',
-      gallery: [
-      './pics/robocoletor.jpeg',
-      './pics/cadrobo.jpeg',
-      './pics/robosistema.jpeg',
-      './pics/robo3d.jpeg',
-      './pics/MITroboapp.jpeg'
-      ],
-      description: 'Prototype of an aquatic waste collection robot developed with ESP32, Bluetooth, and IoT technologies. The project features remote control through a mobile application and a 3D-printed structural design.',
+      imageFit: 'cover', // product photo (no text), can crop edges without losing info
+      gallery: ['./pics/robocoletor.jpeg', './pics/cadrobo.jpeg', './pics/robosistema.jpeg', './pics/robo3d.jpeg', './pics/MITroboapp.jpeg'],
+      description: 'Prototype of a robot for waste collection in aquatic environments, developed with ESP32, Bluetooth, and IoT. Features mobile app remote control and 3D printed structure.',
       repository: 'https://github.com/seu-usuario/seu-projeto',
-      repositoryLabel: 'Project Repository',
+      repositoryLabel: 'Project GitHub',
       tags: ['ESP32', 'C++', 'IoT', 'MIT App Inventor', 'Prototype', 'Bluetooth'],
     },
   ];
 
+  // ===== Journey data (Horizontal timeline) =====
+  // Order: Today first, scrolling to the right goes to the past.
+  const timeline = [
+    {
+      year: 'Today',
+      title: 'Seeking new challenges',
+      description: 'Looking for opportunities to apply logical reasoning and grow technically.',
+    },
+    {
+      year: '20XX',
+      title: 'Full Stack — React & Django',
+      description: 'Complete front-end and back-end projects, combining React, Node.js, and Django.',
+    },
+    {
+      year: '20XX',
+      title: 'Firmware — V8 Racing',
+      description: 'C/C++ firmware development for microcontrollers in the Fórmula SAE team.',
+    },
+    {
+      year: '20XX',
+      title: 'AI & Computer Vision — MAIA',
+      description: 'Working with Python applied to Computer Vision and Artificial Intelligence in the MAIA project.',
+    },
+    {
+      year: '20XX',
+      title: 'Started Computer Engineering',
+      description: 'Enrolled at FACENS, first experiences with programming logic and IT fundamentals.',
+    },
+  ];
+
+  // Renders timeline steps + connecting line
+  const timelineTrack = document.getElementById('timeline-track');
+  timelineTrack.innerHTML = timeline.map((step, index) => `
+    <div class="flex items-start flex-shrink-0">
+      ${index > 0 ? '<div class="w-10 sm:w-16 h-[2px] bg-primary/30 mt-[39px] flex-shrink-0"></div>' : ''}
+      <div class="w-52 sm:w-60 flex flex-col items-center px-2 sm:px-3 snap-start">
+        <span class="h-5 flex items-center text-xs font-bold text-primary/70 uppercase tracking-wider mb-3">${step.year}</span>
+        <span class="w-4 h-4 rounded-full bg-primary shadow-[0_0_15px_rgba(255,8,91,0.8)] mb-4 flex-shrink-0"></span>
+        <div class="w-full rounded-2xl border border-primary/25 bg-primary/5 p-4 text-center">
+          <p class="text-sm font-bold text-primary uppercase leading-snug">${step.title}</p>
+          <p class="mt-2 text-xs text-primary/70 leading-relaxed">${step.description}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Timeline navigation arrows
+  document.getElementById('timeline-prev').addEventListener('click', () => {
+    timelineTrack.scrollBy({ left: -260, behavior: 'smooth' });
+  });
+  document.getElementById('timeline-next').addEventListener('click', () => {
+    timelineTrack.scrollBy({ left: 260, behavior: 'smooth' });
+  });
+
+  // ===== Projects grid + details modal =====
   const projectGrid = document.getElementById('project-grid');
   const projectModal = document.getElementById('project-modal');
   const modalTitle = projectModal.querySelector('[data-modal-title]');
@@ -339,10 +428,14 @@
     modalImage.style.backgroundImage = `url(${imagePath})`;
   }
 
-  projectGrid.innerHTML = projects.map((project, index) => `
+  // Renders project cards in the grid
+  projectGrid.innerHTML = projects.map((project, index) => {
+    const bgSizeClass = project.imageFit === 'cover' ? 'bg-cover' : 'bg-contain';
+    return `
     <button type="button" class="group reveal-card text-left border border-primary/25 bg-primary/5 rounded-[1.5rem] overflow-hidden shadow-[0_0_30px_rgba(255,8,91,0.08)] hover:-translate-y-1 hover:border-primary/45 transition-all duration-300" data-project-index="${index}">
-      <div class="relative h-72 md:h-80 lg:h-96 bg-cover bg-center" style="background-image: linear-gradient(180deg, rgba(35,15,22,0.05) 0%, rgba(35,15,22,0.2) 48%, rgba(35,15,22,0.88) 100%), url(${project.image});">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#18060d]/90 via-transparent to-transparent"></div>
+      <div class="relative aspect-[16/10] bg-[#120812] overflow-hidden">
+        <div class="absolute inset-0 ${bgSizeClass} bg-center bg-no-repeat transition-transform duration-300 group-hover:scale-[1.03]" style="background-image: url(${project.image});"></div>
+        <div class="absolute inset-0" style="background-image: linear-gradient(180deg, rgba(18,8,18,0.05) 0%, rgba(18,8,18,0.25) 55%, rgba(18,8,18,0.94) 100%);"></div>
         <div class="absolute left-4 top-4 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary backdrop-blur-sm">${project.number}</div>
         <div class="absolute bottom-4 left-4 right-4">
           <p class="text-xs font-bold uppercase tracking-[0.25em] text-primary/70">Click to open</p>
@@ -356,8 +449,10 @@
         </div>
       </div>
     </button>
-  `).join('');
+  `;
+  }).join('');
 
+  // Opens modal with selected project details
   function openProject(index) {
     const project = projects[index];
     modalTitle.textContent = project.title;
@@ -379,6 +474,7 @@
     document.body.classList.add('modal-open');
   }
 
+  // Closes project modal
   function closeProject() {
     projectModal.classList.remove('is-open', 'flex');
     projectModal.classList.add('hidden');
@@ -401,6 +497,7 @@
     }
   });
 
+  // ===== Reveal animation (fade + slide) on scroll =====
   const cards = document.querySelectorAll('.reveal-card');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

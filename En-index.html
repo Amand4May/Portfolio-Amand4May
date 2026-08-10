@@ -90,6 +90,119 @@
     background: rgba(255, 8, 91, 0.4);
     border-radius: 9999px;
   }
+
+  .project-carousel {
+    overflow-y: hidden;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 8, 91, 0.4) transparent;
+    scroll-behavior: smooth;
+  }
+
+  .project-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-carousel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .project-carousel::-webkit-scrollbar-thumb {
+    display: none;
+  }
+
+  .blink-cursor::after {
+    content: '_';
+    margin-left: 2px;
+    animation: blink-cursor 1s steps(1) infinite;
+  }
+
+  @keyframes blink-cursor {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  #avatar-wrap {
+    perspective: 800px;
+  }
+
+  [data-avatar-inner] {
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    will-change: transform;
+  }
+
+  .glitch-wrapper {
+    position: relative;
+  }
+
+  .glitch-avatar::before,
+  .glitch-avatar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('./pics/amanda.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 9999px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .glitch-wrapper:hover .glitch-avatar::before,
+  .glitch-wrapper:hover .glitch-avatar::after {
+    opacity: 0.8;
+  }
+
+  .glitch-wrapper:hover .glitch-avatar::before {
+    animation: glitch-anim-1 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+    transform: translate(-3px, 2px);
+    filter: drop-shadow(-2px 0 0 rgba(0, 255, 255, 0.8));
+  }
+
+  .glitch-wrapper:hover .glitch-avatar::after {
+    animation: glitch-anim-2 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+    transform: translate(3px, -2px);
+    filter: drop-shadow(2px 0 0 rgba(255, 8, 91, 0.8));
+  }
+
+  @keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); }
+    20% { clip-path: inset(60% 0 10% 0); }
+    40% { clip-path: inset(40% 0 50% 0); }
+    60% { clip-path: inset(80% 0 5% 0); }
+    80% { clip-path: inset(10% 0 70% 0); }
+    100% { clip-path: inset(30% 0 50% 0); }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); }
+    20% { clip-path: inset(30% 0 20% 0); }
+    40% { clip-path: inset(70% 0 10% 0); }
+    60% { clip-path: inset(20% 0 50% 0); }
+    80% { clip-path: inset(50% 0 30% 0); }
+    100% { clip-path: inset(5% 0 80% 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blink-cursor::after {
+      animation: none;
+    }
+
+    [data-avatar-inner] {
+      transition: none;
+    }
+
+    .glitch-wrapper:hover .glitch-avatar::before,
+    .glitch-wrapper:hover .glitch-avatar::after {
+      animation: none;
+      opacity: 0;
+    }
+  }
 </style>
 </head>
 <body class="bg-background-light dark:bg-background-dark font-display text-primary min-h-screen flex flex-col relative overflow-x-hidden selection:bg-primary/30 selection:text-primary">
@@ -104,45 +217,43 @@
 <a class="text-primary drop-shadow-[0_0_10px_rgba(255,8,91,0.8)]" href="./En-index.html">EN</a>
 </div>
 <!-- Home / Hero -->
-<main class="flex-1 w-full mx-auto flex flex-col md:flex-row items-end justify-between relative z-10 min-h-screen px-4 sm:px-8 md:px-12 pb-12 sm:pb-16 md:pb-24 pt-24 sm:pt-28 md:pt-32">
-<div class="flex flex-col items-start w-full md:w-1/3 gap-6 sm:gap-8 md:pl-12">
-<div class="w-24 h-24 sm:w-32 sm:h-32 md:w-48 md:h-48 lg:w-56 lg:h-56 rounded-full bg-cover bg-center border-4 border-primary/40 ring-4 ring-primary/20 shadow-[0_0_40px_rgba(255,8,91,0.5)]" data-alt="Amanda May Portrait" style="background-image: url(./pics/amanda.jpg);">
+<main id="hero" class="flex-1 w-full mx-auto flex flex-col items-center justify-center relative z-10 min-h-screen px-4 py-20 overflow-hidden">
+<canvas id="plexus-canvas" class="absolute inset-0 z-0 pointer-events-none opacity-60"></canvas>
+<div class="relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto w-full gap-6">
+<div class="font-mono text-[0.7rem] sm:text-xs text-primary/70 tracking-[0.2em] flex items-center justify-center gap-2 bg-primary/5 border border-primary/20 px-4 py-2 rounded-full backdrop-blur-sm">
+<span class="blink-cursor" data-scramble="system_online:_ready_for_new_projects"></span>
 </div>
-<div class="flex flex-row items-end gap-4 sm:gap-6">
-<h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-[8rem] font-black leading-[0.8] tracking-tighter drop-shadow-[0_0_15px_rgba(255,8,91,0.6)]">
-        Amand4 <br>
-        May.
-    </h1>
-<div class="flex flex-col gap-4 pb-2">
-<a class="text-primary/50 hover:text-primary hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300" target="_blank" href="https://github.com/Amand4May">
+<div id="avatar-wrap" class="mt-4 glitch-wrapper cursor-crosshair">
+<div data-avatar-inner class="glitch-avatar relative w-32 h-32 sm:w-44 sm:h-44 md:w-56 md:h-56 rounded-full bg-cover bg-center border-[3px] border-primary/40 ring-4 ring-primary/10 shadow-[0_0_50px_rgba(255,8,91,0.3)] transition-all" data-alt="Amanda May Portrait" style="background-image: url(./pics/amanda.jpg);"></div>
+</div>
+<h1 class="mt-2 text-5xl sm:text-7xl md:text-[7rem] lg:text-[9rem] font-black leading-[0.85] tracking-tighter drop-shadow-[0_0_20px_rgba(255,8,91,0.5)] flex flex-col sm:flex-row items-center gap-0 sm:gap-6">
+<span class="block" data-scramble="Amand4"></span>
+<span class="block text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary/40" style="-webkit-text-stroke: 1px rgba(255, 8, 91, 0.8);" data-scramble="May."></span>
+</h1>
+<div class="flex gap-5 mt-2">
+<a class="text-primary/60 hover:text-primary hover:-translate-y-1 hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300" target="_blank" href="https://github.com/Amand4May">
 <svg aria-hidden="true" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24">
 <path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
 </svg>
 </a>
-<a class="text-primary/50 hover:text-primary hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300" target="_blank" href="https://www.linkedin.com/in/amand4may/">
+<a class="text-primary/60 hover:text-primary hover:-translate-y-1 hover:drop-shadow-[0_0_15px_rgba(255,8,91,0.8)] transition-all duration-300" target="_blank" href="https://www.linkedin.com/in/amand4may/">
 <svg aria-hidden="true" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" viewBox="0 0 24 24">
 <path clip-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill-rule="evenodd"></path>
 </svg>
 </a>
 </div>
+<nav class="flex flex-wrap justify-center gap-6 sm:gap-10 mt-6 sm:mt-10 px-4">
+<a class="hero-nav-link group text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-widest text-primary/40 hover:text-primary transition-all duration-300 hover:scale-110" href="#sobre"><span data-scramble="ABOUT"></span></a>
+<span class="text-primary/20 text-2xl hidden sm:block">/</span>
+<a class="hero-nav-link group text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-widest text-primary/40 hover:text-primary transition-all duration-300 hover:scale-110" href="#trajetoria"><span data-scramble="JOURNEY"></span></a>
+<span class="text-primary/20 text-2xl hidden sm:block">/</span>
+<a class="hero-nav-link group text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-widest text-primary/40 hover:text-primary transition-all duration-300 hover:scale-110" href="#projetos"><span data-scramble="PROJECTS"></span></a>
+<span class="text-primary/20 text-2xl hidden sm:block">/</span>
+<a class="hero-nav-link group text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-widest text-primary/40 hover:text-primary transition-all duration-300 hover:scale-110" href="#resume"><span data-scramble="RESUME"></span></a>
+</nav>
 </div>
-</div>
-<div class="flex flex-col items-end w-full md:w-2/3 gap-3 sm:gap-4 md:gap-8 mt-12 sm:mt-14 md:mt-0 md:pr-12">
-<a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-transparent bg-clip-text bg-primary/20 stroke-primary hover:text-primary transition-all duration-300 hover:scale-105 origin-right" href="#sobre" style="-webkit-text-stroke: 2px rgb(255, 8, 91);">
-            ABOUT
-        </a>
-<a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-primary hover:text-white hover:drop-shadow-[0_0_30px_rgba(255,8,91,0.8)] transition-all duration-300 hover:scale-105 origin-right" href="#trajetoria">
-            JOURNEY
-        </a>
-<a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-primary hover:text-white hover:drop-shadow-[0_0_30px_rgba(255,8,91,0.8)] transition-all duration-300 hover:scale-105 origin-right" href="#projetos">
-            PROJECTS
-        </a>
-<a class="group block text-5xl md:text-[6vw] lg:text-[7vw] font-black uppercase tracking-tighter leading-[0.8] text-primary hover:text-white hover:drop-shadow-[0_0_30px_rgba(255,8,91,0.8)] transition-all duration-300 hover:scale-105 origin-right" href="#resume">
-            RESUME
-        </a>
-</div>
-<a aria-label="Scroll down" class="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center text-primary/80 transition-transform hover:scale-110" href="#sobre">
-<span class="flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/10 shadow-[0_0_20px_rgba(255,8,91,0.18)] animate-bounce" style="animation-duration: 1.4s;">
+<a aria-label="Scroll down" class="absolute bottom-6 sm:bottom-10 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center text-primary/80 transition-transform hover:scale-110" href="#sobre">
+<span class="flex h-12 w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/10 shadow-[0_0_20px_rgba(255,8,91,0.18)] animate-bounce" style="animation-duration: 1.8s;">
 <svg aria-hidden="true" class="h-8 w-8 text-primary drop-shadow-[0_0_10px_rgba(255,8,91,0.85)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
 <path stroke-linecap="round" stroke-linejoin="round" d="M7 8l5 5 5-5"></path>
 <path stroke-linecap="round" stroke-linejoin="round" d="M7 15l5 5 5-5"></path>
@@ -266,8 +377,20 @@
 </div>
 </div>
 
-<!-- Project grid (rendered via JS from the "projects" array) -->
-<div id="project-grid" class="grid gap-6 md:grid-cols-3"></div>
+<div class="flex items-center justify-between gap-4 flex-wrap mb-4 sm:mb-5">
+<p class="text-sm uppercase tracking-[0.25em] text-primary/60 font-bold">Drag or use the arrows to navigate</p>
+<div class="flex items-center gap-3">
+<button type="button" id="project-prev" aria-label="Previous project" class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary transition-transform hover:scale-105">
+<span class="text-xl leading-none">←</span>
+</button>
+<button type="button" id="project-next" aria-label="Next project" class="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary transition-transform hover:scale-105">
+<span class="text-xl leading-none">→</span>
+</button>
+</div>
+</div>
+<div id="project-carousel" class="project-carousel flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth">
+<div id="project-track" class="flex gap-4 min-w-full"></div>
+</div>
 </div>
 </div>
 <!-- Project modal (opens when clicking a grid card) -->
@@ -308,7 +431,7 @@
 <p class="mt-3 sm:mt-4 text-sm sm:text-base text-primary/75 leading-relaxed">Here you can find my resume detailing my experience, education, technologies, and projects that have marked my journey as a developer.</p>
 </div>
 <div class="flex flex-col gap-4">
-<a class="inline-flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.01] transition-transform" href="./resume.pdf" download>
+<a class="inline-flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.01] transition-transform" href="./curriculo.pdf" download>
 <span>Download PDF</span>
 <span>↗</span>
 </a>
@@ -325,6 +448,175 @@
 </div>
 </section>
 <script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ01#$%&*+@><';
+
+  function scrambleText(el, finalText, { duration = 800, delay = 0 } = {}) {
+    if (prefersReducedMotion) {
+      el.textContent = finalText;
+      return;
+    }
+
+    const chars = finalText.split('');
+    const start = performance.now() + delay;
+
+    function frame(now) {
+      if (now < start) {
+        requestAnimationFrame(frame);
+        return;
+      }
+
+      const progress = Math.min((now - start) / duration, 1);
+      const revealCount = Math.floor(progress * chars.length);
+
+      el.textContent = chars.map((char, index) => {
+        if (char === ' ') return ' ';
+        if (index < revealCount) return char;
+        return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+      }).join('');
+
+      if (progress < 1) requestAnimationFrame(frame);
+      else el.textContent = finalText;
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('#hero [data-scramble]').forEach((el, index) => {
+    scrambleText(el, el.dataset.scramble, { duration: 600, delay: 200 + index * 150 });
+  });
+
+  document.querySelectorAll('.hero-nav-link [data-scramble]').forEach((el) => {
+    el.parentElement.addEventListener('mouseenter', () => {
+      scrambleText(el, el.dataset.scramble, { duration: 300, delay: 0 });
+    });
+  });
+
+  const avatarWrap = document.getElementById('avatar-wrap');
+  const avatarInner = document.querySelector('[data-avatar-inner]');
+  if (avatarWrap && avatarInner && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    avatarWrap.addEventListener('mousemove', (event) => {
+      const rect = avatarWrap.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      avatarInner.style.transform = `rotateY(${x * 25}deg) rotateX(${y * -25}deg) scale(1.08)`;
+      avatarInner.style.boxShadow = `0 0 ${50 + Math.abs(x) * 30}px rgba(255,8,91,${0.4 + Math.abs(x) * 0.3})`;
+    });
+    avatarWrap.addEventListener('mouseleave', () => {
+      avatarInner.style.transform = '';
+      avatarInner.style.boxShadow = '';
+    });
+  }
+
+  const canvas = document.getElementById('plexus-canvas');
+  const ctx = canvas.getContext('2d');
+  let particlesArray = [];
+  let animationFrame;
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let mouse = { x: null, y: null, radius: 150 };
+
+  window.addEventListener('mousemove', function (event) {
+    mouse.x = event.x;
+    mouse.y = event.y;
+  });
+
+  window.addEventListener('mouseout', function () {
+    mouse.x = null;
+    mouse.y = null;
+  });
+
+  window.addEventListener('resize', function () {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initPlexus();
+  });
+
+  class Particle {
+    constructor(x, y, directionX, directionY, size, color) {
+      this.x = x;
+      this.y = y;
+      this.directionX = directionX;
+      this.directionY = directionY;
+      this.size = size;
+      this.color = color;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+      ctx.fillStyle = '#ff085b';
+      ctx.fill();
+    }
+    update() {
+      if (this.x > canvas.width || this.x < 0) this.directionX = -this.directionX;
+      if (this.y > canvas.height || this.y < 0) this.directionY = -this.directionY;
+
+      const dx = mouse.x - this.x;
+      const dy = mouse.y - this.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < mouse.radius + this.size) {
+        if (mouse.x < this.x && this.x < canvas.width - this.size * 10) { this.x += 1; }
+        if (mouse.x > this.x && this.x > this.size * 10) { this.x -= 1; }
+        if (mouse.y < this.y && this.y < canvas.height - this.size * 10) { this.y += 1; }
+        if (mouse.y > this.y && this.y > this.size * 10) { this.y -= 1; }
+      }
+
+      this.x += this.directionX;
+      this.y += this.directionY;
+      this.draw();
+    }
+  }
+
+  function initPlexus() {
+    particlesArray = [];
+    const numberOfParticles = (canvas.height * canvas.width) / 14000;
+    for (let i = 0; i < numberOfParticles; i++) {
+      const size = (Math.random() * 2) + 0.5;
+      const x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+      const y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+      const directionX = (Math.random() * 0.8) - 0.4;
+      const directionY = (Math.random() * 0.8) - 0.4;
+      const color = '#ff085b';
+      particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+    }
+  }
+
+  function connectPlexus() {
+    let opacityValue = 1;
+    for (let a = 0; a < particlesArray.length; a++) {
+      for (let b = a; b < particlesArray.length; b++) {
+        const distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+
+        if (distance < (canvas.width / 7) * (canvas.height / 7)) {
+          opacityValue = 1 - (distance / 20000);
+          ctx.strokeStyle = 'rgba(255, 8, 91,' + opacityValue * 0.2 + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+          ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animatePlexus() {
+    if (!prefersReducedMotion) {
+      animationFrame = requestAnimationFrame(animatePlexus);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+      }
+      connectPlexus();
+    }
+  }
+
+  initPlexus();
+  animatePlexus();
+
   // ===== Projects data (Grid cards) =====
   const projects = [
     {
@@ -339,6 +631,16 @@
     },
     {
       number: 'Project 02',
+      title: '3D Printing E-commerce (Lume 3D)',
+      image: './pics/telainicial.jpeg',
+      gallery: ['./pics/telainicial.jpeg', './pics/carrinho.jpeg', './pics/login.jpeg', './pics/pagamento.jpeg', './pics/pagamentoapi.jpeg'],
+      description: 'On-demand 3D printing e-commerce platform. Features a product catalog, CEP integration for shipping calculation, checkout, and responsive design.',
+      repository: 'https://github.com/Amand4May/lume3d-front',
+      repositoryLabel: 'Lume 3D GitHub',
+      tags: ['E-commerce', 'Prototype', 'React', 'TypeScript', 'Django', 'PostgreSQL'],
+    },
+    {
+      number: 'Project 03',
       title: 'SmartBite - IoT Pet Feeding System',
       image: './pics/smartbite.jpeg',
       gallery: ['./pics/smartbite.jpeg'],
@@ -348,12 +650,12 @@
       tags: ['Prototype', 'React', 'IoT', 'PostgreSQL', 'Python'],
     },
     {
-      number: 'Project 03',
-      title: 'Aquatic Waste Collector Robot',
+      number: 'Project 04',
+      title: 'River Waste Collector Robot',
       image: './pics/robocoletor.jpeg',
-      imageFit: 'cover', // product photo (no text), can crop edges without losing info
+      imageFit: 'cover',
       gallery: ['./pics/robocoletor.jpeg', './pics/cadrobo.jpeg', './pics/robosistema.jpeg', './pics/robo3d.jpeg', './pics/MITroboapp.jpeg'],
-      description: 'Prototype of a robot for waste collection in aquatic environments, developed with ESP32, Bluetooth, and IoT. Features mobile app remote control and 3D printed structure.',
+      description: 'Prototype of a robot for waste collection in aquatic environments, developed with ESP32, Bluetooth, and IoT. The project combines mobile app remote control with a 3D printed structure.',
       repository: 'https://github.com/seu-usuario/seu-projeto',
       repositoryLabel: 'Project GitHub',
       tags: ['ESP32', 'C++', 'IoT', 'MIT App Inventor', 'Prototype', 'Bluetooth'],
@@ -361,32 +663,72 @@
   ];
 
   // ===== Journey data (Horizontal timeline) =====
-  // Order: Today first, scrolling to the right goes to the past.
+  // Order: past to present, scrolling to the right reaches the latest item.
   const timeline = [
     {
-      year: 'Today',
-      title: 'Seeking new challenges',
-      description: 'Looking for opportunities to apply logical reasoning and grow technically.',
+      year: '2022',
+      title: 'Starting with programming',
+      description: 'I began by learning programming logic and IT fundamentals, exploring Python and JavaScript while still in high school.',
     },
     {
-      year: '20XX',
-      title: 'Full Stack — React & Django',
-      description: 'Complete front-end and back-end projects, combining React, Node.js, and Django.',
+      year: '2023',
+      title: 'Entering web development',
+      description: 'I started studying web development, exploring technologies such as HTML, CSS, and JavaScript.',
     },
     {
-      year: '20XX',
+      year: '2024/s1',
+      title: 'Starting engineering school',
+      description: 'Entered FACENS and had my first contact with programming logic, IoT, and software development.',
+    },
+    {
+      year: '2024/s1',
+      title: 'First academic project',
+      description: 'At FACENS, I developed my first academic project, applying the programming and IoT knowledge I had acquired to build a river waste collector robot.',
+    },
+    {
+      year: '2024/s2',
+      title: 'AI and Computer Vision — MAIA',
+      description: 'Worked with Python applied to Computer Vision, Artificial Intelligence, and embedded systems in the MAIA project.',
+    },
+    {
+      year: '2025/2',
+      title: 'Academic project - chatbot for elderly support',
+      description: 'Developed the software and hardware for a chatbot to help older adults use public transportation.',
+    },
+    {
+      year: '2025/s2',
       title: 'Firmware — V8 Racing',
-      description: 'C/C++ firmware development for microcontrollers in the Fórmula SAE team.',
+      description: 'Developed C/C++ firmware for microcontrollers on the Formula SAE team.',
     },
     {
-      year: '20XX',
-      title: 'AI & Computer Vision — MAIA',
-      description: 'Working with Python applied to Computer Vision and Artificial Intelligence in the MAIA project.',
+      year: '2026/s1',
+      title: 'Full-stack development internship',
+      description: 'Worked on real projects, dealing with clients and problem-solving across front-end and back-end, combining React, Node.js, and Django.',
     },
     {
-      year: '20XX',
-      title: 'Started Computer Engineering',
-      description: 'Enrolled at FACENS, first experiences with programming logic and IT fundamentals.',
+      year: '2026/s1',
+      title: 'Academic project - SmartBite',
+      description: 'Developed an intelligent pet feeding system using sensors and automation.',
+    },
+    {
+      year: '2026/s1',
+      title: 'Project - 3D printing e-commerce (Lume 3D)',
+      description: 'Built an e-commerce platform for selling 3D printed products, including system design and implementation.',
+    },
+    {
+      year: '2026/s1',
+      title: 'Personal projects',
+      description: 'Built an AI-powered README.md generator.',
+    },
+    {
+      year: '2026/s2',
+      title: 'Starting a scientific paper research project',
+      description: 'Began research for a scientific paper focused on using AI to optimize supply chains.',
+    },
+    {
+      year: 'Today',
+      title: 'Looking for new challenges',
+      description: 'Working on personal projects and looking for new professional growth opportunities.',
     },
   ];
 
@@ -414,8 +756,11 @@
     timelineTrack.scrollBy({ left: 260, behavior: 'smooth' });
   });
 
-  // ===== Projects grid + details modal =====
-  const projectGrid = document.getElementById('project-grid');
+  // ===== Projects carousel + details modal =====
+  const projectCarousel = document.getElementById('project-carousel');
+  const projectTrack = document.getElementById('project-track');
+  const projectPrev = document.getElementById('project-prev');
+  const projectNext = document.getElementById('project-next');
   const projectModal = document.getElementById('project-modal');
   const modalTitle = projectModal.querySelector('[data-modal-title]');
   const modalDescription = projectModal.querySelector('[data-modal-description]');
@@ -428,12 +773,12 @@
     modalImage.style.backgroundImage = `url(${imagePath})`;
   }
 
-  // Renders project cards in the grid
-  projectGrid.innerHTML = projects.map((project, index) => {
+  // Renders project cards in the carousel
+  projectTrack.innerHTML = projects.map((project, index) => {
     const bgSizeClass = project.imageFit === 'cover' ? 'bg-cover' : 'bg-contain';
     return `
-    <button type="button" class="group reveal-card text-left border border-primary/25 bg-primary/5 rounded-[1.5rem] overflow-hidden shadow-[0_0_30px_rgba(255,8,91,0.08)] hover:-translate-y-1 hover:border-primary/45 transition-all duration-300" data-project-index="${index}">
-      <div class="relative aspect-[16/10] bg-[#120812] overflow-hidden">
+    <button type="button" class="group reveal-card flex-none w-[74vw] sm:w-[56vw] md:w-[36vw] xl:w-[24rem] text-left border border-primary/25 bg-primary/5 rounded-[1.5rem] overflow-hidden shadow-[0_0_30px_rgba(255,8,91,0.08)] hover:-translate-y-1 hover:border-primary/45 transition-all duration-300 snap-start" data-project-index="${index}">
+      <div class="relative aspect-[16/11] bg-[#120812] overflow-hidden">
         <div class="absolute inset-0 ${bgSizeClass} bg-center bg-no-repeat transition-transform duration-300 group-hover:scale-[1.03]" style="background-image: url(${project.image});"></div>
         <div class="absolute inset-0" style="background-image: linear-gradient(180deg, rgba(18,8,18,0.05) 0%, rgba(18,8,18,0.25) 55%, rgba(18,8,18,0.94) 100%);"></div>
         <div class="absolute left-4 top-4 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary backdrop-blur-sm">${project.number}</div>
@@ -442,7 +787,7 @@
           <h3 class="mt-3 text-lg sm:text-xl md:text-2xl font-black uppercase text-[#fff7f9] drop-shadow-[0_0_18px_rgba(255,8,91,0.25)]">${project.title}</h3>
         </div>
       </div>
-      <div class="p-5 md:p-6 flex flex-col flex-1">
+      <div class="p-4 md:p-5 flex flex-col flex-1">
         <p class="text-sm md:text-base text-primary/75 leading-relaxed">${project.description}</p>
         <div class="mt-auto pt-4 flex flex-wrap gap-2">
           ${project.tags.map((tag) => `<span class="rounded-full border border-primary/35 bg-[#2a1019]/80 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-primary">${tag}</span>`).join('')}
@@ -451,6 +796,14 @@
     </button>
   `;
   }).join('');
+
+  function scrollProjects(direction) {
+    const scrollAmount = Math.max(projectCarousel.clientWidth * 0.85, 280);
+    projectCarousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+  }
+
+  projectPrev.addEventListener('click', () => scrollProjects(-1));
+  projectNext.addEventListener('click', () => scrollProjects(1));
 
   // Opens modal with selected project details
   function openProject(index) {
@@ -481,7 +834,7 @@
     document.body.classList.remove('modal-open');
   }
 
-  projectGrid.querySelectorAll('[data-project-index]').forEach((card) => {
+  projectTrack.querySelectorAll('[data-project-index]').forEach((card) => {
     card.addEventListener('click', () => openProject(Number(card.dataset.projectIndex)));
   });
 

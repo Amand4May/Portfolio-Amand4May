@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link
-    href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
@@ -187,6 +187,11 @@
       will-change: transform;
     }
 
+    /* Blocos com a identidade do Cogni usam a fonte Inter */
+    .cogni-brand {
+      font-family: 'Inter', sans-serif;
+    }
+
     /* Timeline Scrollbar custom */
     .timeline-scroll {
       scrollbar-width: thin;
@@ -204,6 +209,17 @@
     .timeline-scroll::-webkit-scrollbar-thumb {
       background: rgba(255, 8, 91, 0.4);
       border-radius: 9999px;
+    }
+
+    /* Coluna de texto do modal: rola só na vertical e sem barra visível (como o carrossel) */
+    .modal-scroll {
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .modal-scroll::-webkit-scrollbar {
+      display: none;
     }
 
     .project-carousel {
@@ -437,85 +453,85 @@
           em que trabalhei, tanto acadêmicos quanto pessoais.</p>
       </div>
 
-      <!-- Projeto em destaque -->
-      <div
-        class="reveal-card mb-8 sm:mb-10 md:mb-12 border border-primary/35 bg-[#fff7f9]/70 dark:bg-[#2f121d]/80 backdrop-blur-xl shadow-[0_0_50px_rgba(255,8,91,0.22)] rounded-lg sm:rounded-2xl md:rounded-[1.75rem] overflow-hidden">
-        <div class="grid md:grid-cols-[0.95fr_1.05fr] gap-0">
-          <div
-            class="relative p-6 sm:p-8 md:p-10 border-b md:border-b-0 md:border-r border-primary/20 bg-[#120812] flex flex-col justify-center gap-3 sm:gap-4 overflow-hidden min-h-[300px] sm:min-h-[340px]">
-            <div class="absolute inset-0 bg-cover bg-center opacity-60"
-              style="background-image: url(./pics/readme-generator.png);"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-[#120812]/50 via-[#120812]/70 to-[#120812]/92"></div>
+      <!-- Projeto em destaque: Cogni
+           Segue a identidade visual do app (guia do Cogni): Inter, Azul Safira #2454E0, azul de ação #2962FF,
+           ciano #00E5FF, fundo #0A0F17, superfície #16181F e bordas #262C3A. Só a moldura (borda e brilho) é rosa,
+           para o bloco continuar parte do site. Os dados completos ficam no objeto "cogni" do script. -->
+      <div class="cogni-brand reveal-card mb-8 sm:mb-10 md:mb-12 border border-primary/35 bg-[#0A0F17] shadow-[0_0_50px_rgba(255,8,91,0.22)] rounded-lg sm:rounded-2xl md:rounded-[1.75rem] overflow-hidden">
+        <div class="grid md:grid-cols-[1.1fr_0.9fr] gap-0">
+          <div class="p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col gap-5 sm:gap-6">
             <div
-              class="absolute top-5 left-5 sm:top-6 sm:left-6 z-10 inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase backdrop-blur-sm">
+              class="self-start inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase font-display">
               <span class="relative flex h-2.5 w-2.5">
                 <span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping"></span>
                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
               </span>
-              Destaque
+              Projeto em destaque
             </div>
-            <div class="relative z-10 mt-10 sm:mt-12 flex flex-col gap-3">
-              <div
-                class="flex items-center gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 backdrop-blur-sm">
-                <span class="material-symbols-outlined text-primary text-2xl">folder_zip</span>
-                <span class="text-sm sm:text-base font-bold text-primary/85">Upload do .zip do repositório</span>
-              </div>
-              <span class="ml-6 text-primary/50 text-xl leading-none">↓</span>
-              <div
-                class="flex items-center gap-3 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 backdrop-blur-sm">
-                <span class="material-symbols-outlined text-primary text-2xl">psychology</span>
-                <span class="text-sm sm:text-base font-bold text-primary/85">IA lê os arquivos e extrai o contexto
-                  real</span>
-              </div>
-              <span class="ml-6 text-primary/50 text-xl leading-none">↓</span>
-              <div
-                class="flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/20 px-4 py-3 shadow-[0_0_25px_rgba(255,8,91,0.25)] backdrop-blur-sm">
-                <span class="material-symbols-outlined text-primary text-2xl">description</span>
-                <span class="text-sm sm:text-base font-bold text-primary">README gerado sem alucinações</span>
-              </div>
+            <!-- Logo horizontal: ícone + nome -->
+            <div class="flex items-center gap-3 sm:gap-4">
+              <span data-featured-logo></span>
+              <span class="text-xl sm:text-2xl font-extrabold tracking-[0.14em] text-white">COGNI</span>
             </div>
-          </div>
-          <div class="p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between gap-5 sm:gap-6">
             <div>
-              <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Projeto em destaque</p>
-              <h3
-                class="mt-2 sm:mt-3 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase leading-[0.95] text-primary">
-                Gerador de README com IA</h3>
-              <p class="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-primary/80 leading-relaxed">
-                Aplicação Full-Stack que gera documentação automaticamente. No <span class="font-bold text-primary">Modo
-                  Manual</span>, você descreve a ideia geral do projeto e a IA estrutura o documento. No <span
-                  class="font-bold text-primary">Modo RAG</span>, o diferencial é que você envia o .zip do repositório e
-                o backend varre a arquitetura, lê os arquivos reais e gera um README baseado no código de verdade, sem
-                alucinações.
+              <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.05] tracking-tight text-white">Sua
+                vida financeira, organizada.</h3>
+              <p class="mt-4 text-sm sm:text-base md:text-lg text-white/65 leading-relaxed">
+                App Android que junta agenda e finanças num só lugar, com o Organizador: um assistente de IA que
+                registra gastos e compromissos a partir de uma frase. Liderei o projeto em um grupo de 4 pessoas
+                (Usina de Projetos, Facens), das telas no Figma à arquitetura com Firebase e um proxy na Vercel que
+                mantém a chave da API fora do APK.
               </p>
             </div>
-            <div class="flex flex-wrap gap-2 sm:gap-3">
-              <span
-                class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-primary/30 bg-primary/10 text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">React
-                + Vite</span>
-              <span
-                class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-primary/30 bg-primary/10 text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">Node.js
-                + Express</span>
-              <span
-                class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-primary/30 bg-primary/10 text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">Groq
-                · Llama 3.1</span>
-              <span
-                class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-primary/30 bg-primary/10 text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">RAG</span>
-              <span
-                class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-primary/30 bg-primary/10 text-xs sm:text-sm font-bold uppercase tracking-[0.15em]">Vercel
-                · Render</span>
+            <!-- Barra de comandos do app (ilustração, não é um campo de verdade) -->
+            <div aria-hidden="true"
+              class="flex items-center gap-3 rounded-[18px] border border-[#2962FF]/70 bg-[#16181F] pl-4 pr-2 py-2 max-w-md">
+              <span class="material-symbols-outlined text-[#2962FF] text-xl">edit</span>
+              <span class="flex-1 text-sm sm:text-base text-[#8E8E8E]">Peça ao Organizador...</span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#2962FF] text-white">
+                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+              </span>
             </div>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] text-sm shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.02] transition-transform"
-                href="https://readme-generator-front.vercel.app/" target="_blank" rel="noreferrer">
-                <span>Testar agora</span>
-                <span>↗</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-lg bg-[#00E5FF]/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#00E5FF]">Java · Android</span>
+              <span class="rounded-lg bg-[#00E5FF]/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#00E5FF]">Firebase</span>
+              <span class="rounded-lg bg-[#00E5FF]/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#00E5FF]">IA via Groq</span>
+              <span class="rounded-lg bg-[#00E5FF]/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#00E5FF]">Proxy na Vercel</span>
+              <span class="rounded-lg bg-[#00E5FF]/10 px-3 py-1.5 text-xs sm:text-sm font-semibold text-[#00E5FF]">Figma</span>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 mt-auto">
+              <a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[14px] bg-[#2454E0] text-white font-semibold hover:bg-[#2962FF] transition-colors"
+                href="https://github.com/Amand4May/ia-organizer/releases/download/v1.0.0/cogni-v1.0.apk">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">download</span>
+                <span>Baixar APK</span>
               </a>
-              <a class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border border-primary/30 bg-primary/10 text-primary font-bold uppercase tracking-[0.2em] text-sm hover:bg-primary/20 transition-colors"
-                href="https://github.com/Amand4May/readme-generator-api" target="_blank" rel="noreferrer">
-                <span>Ver repositório</span>
-                <span>↗</span>
+              <a class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[14px] border border-[#262C3A] bg-[#16181F] text-white font-semibold hover:border-[#2962FF] transition-colors"
+                href="https://github.com/Amand4May/ia-organizer" target="_blank" rel="noreferrer">
+                <span>Ver código</span>
+                <span aria-hidden="true">↗</span>
               </a>
+              <button type="button" id="featured-details"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[14px] border border-[#262C3A] bg-[#16181F] text-[#00E5FF] font-semibold hover:border-[#00E5FF] transition-colors">
+                <span>Ver detalhes</span>
+              </button>
+            </div>
+          </div>
+          <!-- Lado visual, como no banner: bloco Azul Safira, celular com o app e o diálogo de confirmação -->
+          <div class="relative min-h-[420px] sm:min-h-[480px] overflow-hidden" aria-hidden="true">
+            <div class="absolute inset-y-0 right-0 left-[18%] rounded-bl-[9rem] bg-[#2454E0]"></div>
+            <div
+              class="absolute left-1/2 top-10 w-[62%] max-w-[16rem] -translate-x-1/2 rounded-[2.4rem] border border-[#262C3A] bg-black p-2.5 shadow-[0_30px_60px_rgba(0,0,0,0.45)]">
+              <div class="aspect-[393/852] rounded-[1.9rem] bg-cover bg-top"
+                style="background-image: url(./pics/cogni/overview.png);"></div>
+            </div>
+            <div
+              class="absolute bottom-6 left-4 sm:left-6 right-4 sm:right-auto sm:w-[19rem] rounded-[18px] border border-[#262C3A] bg-[#16181F] p-4 sm:p-5 shadow-[0_20px_40px_rgba(0,0,0,0.45)]">
+              <p class="text-sm sm:text-base font-semibold text-white">Confirma o que vou registrar?</p>
+              <p class="mt-2 text-xs sm:text-sm text-white/80">• Compromisso: Reunião · 23/11/2026 às 10:00</p>
+              <div class="mt-3 flex justify-end gap-5 text-xs sm:text-sm font-semibold text-[#00E5FF]">
+                <span>Cancelar</span>
+                <span>Confirmar</span>
+              </div>
             </div>
           </div>
         </div>
@@ -539,23 +555,30 @@
     </div>
     <!-- Modal do projeto (abre ao clicar em um card da grid) -->
     <div id="project-modal"
-      class="project-modal fixed inset-0 z-50 hidden items-center justify-center bg-black/75 px-4 sm:px-6 py-6 sm:py-10 backdrop-blur-sm overflow-y-auto">
+      class="project-modal fixed inset-0 z-50 hidden justify-center bg-black/85 md:bg-black/75 px-4 sm:px-6 py-6 sm:py-10 md:backdrop-blur-sm overflow-y-auto">
       <div
-        class="relative w-full max-w-4xl overflow-hidden rounded-[1.75rem] border border-primary/30 bg-[#fff7f9] dark:bg-[#250f17] shadow-[0_0_60px_rgba(255,8,91,0.22)]">
+        class="relative my-auto w-full max-w-4xl overflow-hidden rounded-[1.75rem] border border-primary/30 bg-[#fff7f9] dark:bg-[#250f17] shadow-[0_0_60px_rgba(255,8,91,0.22)] md:flex md:flex-col md:max-h-[calc(100vh-5rem)]">
+        <!-- my-auto (em vez de items-center no overlay) centraliza sem cortar o topo quando o modal é mais alto que a tela.
+             No desktop o modal cabe na tela e só a coluna de texto rola; no celular o botão de fechar fica fixo. -->
         <button type="button" data-modal-close
-          class="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary transition-transform hover:scale-105"
+          class="fixed md:absolute right-4 top-4 z-[60] inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/25 bg-[#250f17]/90 text-primary shadow-[0_0_20px_rgba(255,8,91,0.25)] backdrop-blur-sm transition-transform hover:scale-105"
           aria-label="Fechar popup">
           <span class="text-2xl leading-none">×</span>
         </button>
-        <div class="grid md:grid-cols-[1.1fr_0.9fr]">
-          <div class="p-3 sm:p-4 md:p-5 border-b md:border-b-0 md:border-r border-primary/20 bg-[#120812]">
+        <div class="grid md:grid-cols-[1.1fr_0.9fr] md:grid-rows-[minmax(0,1fr)] md:flex-1 md:min-h-0">
+          <div class="p-3 sm:p-4 md:p-5 border-b md:border-b-0 md:border-r border-primary/20 bg-[#120812] flex flex-col md:min-h-0"
+            data-modal-media>
+            <!-- No desktop a imagem parte de 30rem e encolhe/cresce para acompanhar a altura do modal -->
             <div
-              class="h-48 sm:h-[22rem] md:h-[30rem] rounded-lg sm:rounded-[1.25rem] border border-primary/20 bg-[#0b0610] bg-contain bg-center bg-no-repeat"
+              class="h-48 sm:h-[22rem] md:h-auto md:grow md:shrink md:basis-[30rem] md:min-h-[12rem] rounded-lg sm:rounded-[1.25rem] border border-primary/20 bg-[#0b0610] bg-contain bg-center bg-no-repeat"
               data-modal-image style="background-image: url(./pics/telainicial.jpeg);"></div>
             <div class="mt-3 sm:mt-4 grid grid-cols-4 gap-2 sm:gap-3" data-modal-gallery></div>
           </div>
-          <div class="p-4 sm:p-6 md:p-8 lg:p-10 flex flex-col gap-4 sm:gap-5">
-            <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Detalhes do projeto</p>
+          <div class="modal-scroll p-4 sm:p-6 md:p-8 lg:p-10 flex flex-col gap-4 sm:gap-5 md:min-h-0 md:overflow-y-auto"
+            data-modal-body>
+            <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60 md:pr-12">Detalhes do projeto</p>
+            <!-- Ícone e nome do app (só aparece se o projeto tiver "brand") -->
+            <div class="hidden items-center gap-3" data-modal-brand></div>
             <div>
               <h3 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase text-primary" data-modal-title>Projeto
               </h3>
@@ -563,7 +586,16 @@
                 Descrição do projeto.</p>
             </div>
             <div class="flex flex-wrap gap-3" data-modal-tags></div>
-            <div class="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-primary/75 leading-relaxed">
+            <!-- Meu papel (só aparece se o projeto tiver "role") -->
+            <div class="hidden rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-primary/75 leading-relaxed"
+              data-modal-role-box>
+              <p class="font-bold uppercase tracking-[0.2em] text-primary/60">Meu papel</p>
+              <p class="mt-2" data-modal-role></p>
+            </div>
+            <!-- Botões de ação (só aparecem se o projeto tiver "links") -->
+            <div class="hidden flex-col sm:flex-row sm:flex-wrap gap-3" data-modal-links></div>
+            <div class="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-primary/75 leading-relaxed"
+              data-modal-repo-box>
               <p class="font-bold uppercase tracking-[0.2em] text-primary/60">Repositório</p>
               <a class="mt-2 inline-flex items-center gap-2 text-primary font-bold underline decoration-primary decoration-2 underline-offset-4 hover:decoration-primary"
                 data-modal-repo href="#" target="_blank" rel="noreferrer">Abrir repositório</a>
@@ -788,10 +820,52 @@
 
 </html>
 <script>
+  // ===== Projeto em destaque (Cogni) =====
+  // Aparece no bloco "Projeto em destaque"; o botão "Ver detalhes" abre o modal com estes dados.
+  const cogni = {
+    title: 'Cogni — Finanças e agenda com IA',
+    // banner.png = banner de divulgação (1200x630); os outros são prints de docs/preview/ do repositório do Cogni.
+    image: './pics/cogni/banner.png',
+    imagePosition: 'top', // miniaturas da galeria mostram o topo da tela
+    gallery: ['./pics/cogni/banner.png', './pics/cogni/overview.png', './pics/cogni/assistant.png', './pics/cogni/planning.png'],
+    // Identidade visual do Cogni (guia de identidade: logo, cores e Inter)
+    brand: {
+      name: 'COGNI',
+      tagline: 'Sua vida financeira, organizada',
+      letter: 'C',
+      color: '#2454E0', // Azul Safira (cor da marca)
+      background: '#0A0F17', // fundo das telas
+    },
+    description: 'App Android que junta agenda e finanças pessoais num só lugar. Você escreve o que precisa e o assistente "Organizador", com IA, transforma o texto em compromissos e lançamentos financeiros.',
+    details: 'Nasceu de um problema real: a agenda ficava no Notion, as finanças no Pierre, e as informações ficavam espalhadas. O app reúne controle financeiro, calendário com agendamento, tela inicial com resumo, investimentos e uma barra de comandos em que o assistente "Organizador" interpreta o que você escreve. Usa Firebase Authentication e Cloud Firestore, e as chamadas ao LLM (Groq, modelo qwen/qwen3.8-27b) passam por um proxy serverless na Vercel, para a chave da API não ficar dentro do APK. A v1.0 está no GitHub Releases (Android 7.0 ou superior).',
+    role: 'Projeto em grupo de 4 pessoas na disciplina Usina de Projetos (Facens). Liderei o projeto e tomei as decisões de produto e arquitetura: telas no Figma, fluxo do app, barra de comandos, exibição das informações, calendário, tela inicial, login com Firebase, estrutura do Firestore e proxy da IA na Vercel. Equipe: Amanda Mayumi, Ana Carolina, Murilo Quevedo e Luiz Fernando.',
+    repository: 'https://github.com/Amand4May/ia-organizer',
+    repositoryLabel: 'GitHub do Cogni',
+    links: [
+      { label: 'Baixar APK', href: 'https://github.com/Amand4May/ia-organizer/releases/download/v1.0.0/cogni-v1.0.apk', icon: '↓', primary: true, download: true },
+      { label: 'Ver código', href: 'https://github.com/Amand4May/ia-organizer', icon: '↗' },
+    ],
+    tags: ['Java · Android', 'Firebase', 'IA via Groq', 'Proxy na Vercel', 'Figma'],
+  };
+
   // ===== Dados dos projetos (cards da grid "Projetos") =====
   const projects = [
     {
       number: 'Projeto 01',
+      title: 'Gerador de README com IA',
+      image: './pics/readme-generator.png',
+      gallery: ['./pics/readme-generator.png'],
+      description: 'Aplicação full-stack que gera README automaticamente. No Modo Manual, você descreve a ideia e a IA estrutura o documento. No Modo RAG, você envia o .zip do repositório e o backend lê os arquivos reais para gerar um README baseado no código, sem alucinações.',
+      repository: 'https://github.com/Amand4May/readme-generator-api',
+      repositoryLabel: 'GitHub do Gerador de README',
+      links: [
+        { label: 'Testar agora', href: 'https://readme-generator-front.vercel.app/', icon: '↗', primary: true },
+        { label: 'Ver código', href: 'https://github.com/Amand4May/readme-generator-api', icon: '↗' },
+      ],
+      tags: ['React + Vite', 'Node.js + Express', 'Groq · Llama 3.1', 'RAG', 'Vercel · Render'],
+    },
+    {
+      number: 'Projeto 02',
       title: 'Plataforma de Artigos Técnicos (DevBlog)',
       image: './pics/projetodevblog.jpeg',
       gallery: ['./pics/devblog-home.jpeg', './pics/devblog-artigo.jpeg', './pics/devblog-login.jpeg', './pics/devblog-dashboard.jpeg'],
@@ -801,7 +875,7 @@
       tags: ['Blog', 'Node.js', 'React', 'MySQL', 'Docker', 'Tailwind CSS'],
     },
     {
-      number: 'Projeto 02',
+      number: 'Projeto 03',
       title: 'E-commerce de impressão 3D (Lume 3D)',
       image: './pics/telainicial.jpeg',
       gallery: ['./pics/telainicial.jpeg', './pics/carrinho.jpeg', './pics/login.jpeg', './pics/pagamento.jpeg', './pics/pagamentoapi.jpeg'],
@@ -811,7 +885,7 @@
       tags: ['E-commerce', 'Protótipo', 'React', 'TypeScript', 'Django', 'PostgreSQL'],
     },
     {
-      number: 'Projeto 03',
+      number: 'Projeto 04',
       title: 'SmartBite - IoT Pet Feeding System',
       image: './pics/smartbite.jpeg',
       gallery: ['./pics/smartbite.jpeg'],
@@ -821,7 +895,7 @@
       tags: ['Protótipo', 'React', 'IoT', 'PostgreSQL', 'Python'],
     },
     {
-      number: 'Projeto 04',
+      number: 'Projeto 05',
       title: 'Robô coletor de lixo em rios',
       image: './pics/robocoletor.jpeg',
       imageFit: 'cover', // foto de produto (sem texto), pode cortar as bordas sem perder informação
@@ -897,6 +971,11 @@
       description: 'Início da pesquisa do artigo científico focado em usar IA para otimizar Supply Chains.',
     },
     {
+      year: '2026/s2',
+      title: 'Projeto Acadêmico - Cogni',
+      description: 'Liderança do Cogni, app Android de finanças e agenda com assistente de IA, na disciplina Usina de Projetos. v1.0 publicada como APK.',
+    },
+    {
       year: 'Hoje',
       title: 'Buscando novos desafios',
       description: 'Trabalhando em projetos pessoais e buscando novas oportunidades de crescimento profissional.',
@@ -941,6 +1020,8 @@
   const projectPrev = document.getElementById('project-prev');
   const projectNext = document.getElementById('project-next');
   const projectModal = document.getElementById('project-modal');
+  // O modal vai para o <body>: dentro da seção (z-10) ele ficava abaixo do seletor PT | EN
+  document.body.appendChild(projectModal);
   const modalTitle = projectModal.querySelector('[data-modal-title]');
   const modalDescription = projectModal.querySelector('[data-modal-description]');
   const modalTags = projectModal.querySelector('[data-modal-tags]');
@@ -948,24 +1029,64 @@
   const modalGallery = projectModal.querySelector('[data-modal-gallery]');
   const modalRepo = projectModal.querySelector('[data-modal-repo]');
 
+  const modalRoleBox = projectModal.querySelector('[data-modal-role-box]');
+  const modalRole = projectModal.querySelector('[data-modal-role]');
+  const modalLinks = projectModal.querySelector('[data-modal-links]');
+
+  const modalMedia = projectModal.querySelector('[data-modal-media]');
+  const modalBrand = projectModal.querySelector('[data-modal-brand]');
+  const modalRepoBox = projectModal.querySelector('[data-modal-repo-box]');
+  const modalBody = projectModal.querySelector('[data-modal-body]');
+
   function setActiveImage(imagePath) {
     modalImage.style.backgroundImage = `url(${imagePath})`;
+  }
+
+  // Ícone do app (quando o projeto tem "brand"): a letra do logo em Inter ExtraBold, branca, sobre a cor da marca.
+  // Sem brilho, como no guia de identidade do Cogni.
+  function brandLogo(brand, sizeClass) {
+    return `<span class="cogni-brand ${sizeClass} inline-flex flex-none items-center justify-center rounded-[22%] font-extrabold leading-none text-white" style="background-color: ${brand.color};" aria-hidden="true">${brand.letter}</span>`;
+  }
+
+  // Botões de ação do projeto (ex.: "Baixar APK", "Ver código")
+  function projectLinkHTML(link, size) {
+    const sizeClass = size === 'sm'
+      ? 'flex-1 min-w-[8.5rem] gap-1.5 px-3 py-2.5 rounded-xl text-[0.7rem] tracking-[0.15em]'
+      : 'gap-2 px-5 py-3 rounded-2xl text-sm tracking-[0.2em]';
+    const styleClass = link.primary
+      ? 'bg-primary text-background-light shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.02] transition-transform'
+      : 'bg-primary/10 text-primary hover:bg-primary/20 transition-colors';
+    const target = link.download ? '' : ' target="_blank" rel="noreferrer"';
+    return `<a class="inline-flex items-center justify-center whitespace-nowrap border border-primary/30 font-bold uppercase ${sizeClass} ${styleClass}" href="${link.href}"${target}><span>${link.label}</span><span aria-hidden="true">${link.icon}</span></a>`;
   }
 
   // Renderiza os cards de projeto na grid
   // "contain" (padrão) = mostra a imagem inteira, sem cortar nada — ideal pra prints de tela com texto.
   // "cover" = preenche o card todo, pode cortar as bordas — ideal pra fotos de produto sem texto.
+  // O card é um <article>: o <button> abre o modal, e os links (se houver) ficam fora dele,
+  // porque não pode haver link dentro de botão.
   projectTrack.innerHTML = projects.map((project, index) => {
     const bgSizeClass = project.imageFit === 'cover' ? 'bg-cover' : 'bg-contain';
+    const bgPositionClass = project.imagePosition === 'top' ? 'bg-top' : 'bg-center';
+    const mediaBg = project.brand ? `background-color: ${project.brand.background};` : '';
+    const media = `<div class="absolute inset-0 ${bgSizeClass} ${bgPositionClass} bg-no-repeat transition-transform duration-300 group-hover:scale-[1.03]" style="background-image: url(${project.image});"></div>`;
+    const titleLogo = project.brand ? brandLogo(project.brand, 'h-9 w-9 sm:h-10 sm:w-10 text-lg') : '';
+    const links = project.links
+      ? `<div class="flex flex-wrap gap-2 px-4 pb-4 md:px-5 md:pb-5">${project.links.map((link) => projectLinkHTML(link, 'sm')).join('')}</div>`
+      : '';
     return `
-    <button type="button" class="group reveal-card flex-none w-[74vw] sm:w-[56vw] md:w-[36vw] xl:w-[24rem] text-left border border-primary/25 bg-primary/5 rounded-[1.5rem] overflow-hidden shadow-[0_0_30px_rgba(255,8,91,0.08)] hover:-translate-y-1 hover:border-primary/45 transition-all duration-300 snap-start" data-project-index="${index}">
-      <div class="relative aspect-[16/11] bg-[#120812] overflow-hidden">
-        <div class="absolute inset-0 ${bgSizeClass} bg-center bg-no-repeat transition-transform duration-300 group-hover:scale-[1.03]" style="background-image: url(${project.image});"></div>
+    <article class="reveal-card flex-none flex flex-col w-[74vw] sm:w-[56vw] md:w-[36vw] xl:w-[24rem] border border-primary/25 bg-primary/5 rounded-[1.5rem] overflow-hidden shadow-[0_0_30px_rgba(255,8,91,0.08)] hover:-translate-y-1 hover:border-primary/45 transition-all duration-300 snap-start">
+    <button type="button" class="group flex flex-col flex-1 w-full text-left" data-project-index="${index}">
+      <div class="relative w-full aspect-[16/11] bg-[#120812] overflow-hidden" style="${mediaBg}">
+        ${media}
         <div class="absolute inset-0" style="background-image: linear-gradient(180deg, rgba(18,8,18,0.05) 0%, rgba(18,8,18,0.25) 55%, rgba(18,8,18,0.94) 100%);"></div>
         <div class="absolute left-4 top-4 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-primary backdrop-blur-sm">${project.number}</div>
         <div class="absolute bottom-4 left-4 right-4">
           <p class="text-xs font-bold uppercase tracking-[0.25em] text-primary/70">Clique para abrir</p>
-          <h3 class="mt-3 text-lg sm:text-xl md:text-2xl font-black uppercase text-[#fff7f9] drop-shadow-[0_0_18px_rgba(255,8,91,0.25)]">${project.title}</h3>
+          <div class="mt-3 flex items-center gap-3">
+            ${titleLogo}
+            <h3 class="text-lg sm:text-xl md:text-2xl font-black uppercase text-[#fff7f9] drop-shadow-[0_0_18px_rgba(255,8,91,0.25)]">${project.title}</h3>
+          </div>
         </div>
       </div>
       <div class="p-4 md:p-5 flex flex-col flex-1">
@@ -975,6 +1096,8 @@
         </div>
       </div>
     </button>
+    ${links}
+    </article>
   `;
   }).join('');
 
@@ -987,14 +1110,29 @@
   projectNext.addEventListener('click', () => scrollProjects(1));
 
   // Abre o modal com as fotos e detalhes do projeto clicado
-  function openProject(index) {
-    const project = projects[index];
+  function openProject(project) {
     modalTitle.textContent = project.title;
-    modalDescription.textContent = project.description;
+    modalDescription.textContent = project.details || project.description;
     setActiveImage(project.image);
+    // Cores do app (brand) no fundo das imagens: os prints ficam sobre o fundo do próprio app
+    modalMedia.style.backgroundColor = project.brand ? project.brand.background : '';
+    modalImage.style.backgroundColor = project.brand ? project.brand.background : '';
+    modalBrand.innerHTML = project.brand
+      ? `${brandLogo(project.brand, 'h-10 w-10 text-xl')}<div class="cogni-brand"><p class="text-sm font-extrabold tracking-[0.14em] text-[#fff7f9]">${project.brand.name}</p><p class="text-xs text-primary/60">${project.brand.tagline}</p></div>`
+      : '';
+    modalBrand.classList.toggle('hidden', !project.brand);
+    modalBrand.classList.toggle('flex', !!project.brand);
+    modalRole.textContent = project.role || '';
+    modalRoleBox.classList.toggle('hidden', !project.role);
+    modalLinks.innerHTML = (project.links || []).map((link) => projectLinkHTML(link, 'lg')).join('');
+    modalLinks.classList.toggle('hidden', !project.links);
+    modalLinks.classList.toggle('flex', !!project.links);
+    // Com botões de ação, o "Ver código" já leva ao repositório: esconde o bloco repetido
+    modalRepoBox.classList.toggle('hidden', !!project.links);
+    const thumbPositionClass = project.imagePosition === 'top' ? 'bg-top' : 'bg-center';
     modalGallery.innerHTML = project.gallery.map((imagePath, imageIndex) => `
       <button type="button" class="overflow-hidden rounded-xl border border-primary/20 transition-transform hover:scale-[1.02]" data-gallery-image="${imagePath}" aria-label="Ver imagem ${imageIndex + 1}">
-        <div class="h-20 bg-cover bg-center" style="background-image: url(${imagePath});"></div>
+        <div class="h-20 bg-cover ${thumbPositionClass}" style="background-image: url(${imagePath});"></div>
       </button>
     `).join('');
     modalGallery.querySelectorAll('[data-gallery-image]').forEach((thumb) => {
@@ -1005,6 +1143,9 @@
     modalRepo.href = project.repository;
     projectModal.classList.remove('hidden');
     projectModal.classList.add('flex', 'is-open');
+    // Sempre abre do topo (o overlay rola no celular, a coluna de texto rola no desktop)
+    projectModal.scrollTop = 0;
+    modalBody.scrollTop = 0;
     document.body.classList.add('modal-open');
   }
 
@@ -1016,8 +1157,12 @@
   }
 
   projectTrack.querySelectorAll('[data-project-index]').forEach((card) => {
-    card.addEventListener('click', () => openProject(Number(card.dataset.projectIndex)));
+    card.addEventListener('click', () => openProject(projects[Number(card.dataset.projectIndex)]));
   });
+
+  // Projeto em destaque: ícone do app e botão "Ver detalhes"
+  document.querySelector('[data-featured-logo]').outerHTML = brandLogo(cogni.brand, 'h-12 w-12 sm:h-14 sm:w-14 text-[1.6rem] sm:text-[1.9rem]');
+  document.getElementById('featured-details').addEventListener('click', () => openProject(cogni));
 
   projectModal.addEventListener('click', (event) => {
     if (event.target === projectModal || event.target.closest('[data-modal-close]')) {

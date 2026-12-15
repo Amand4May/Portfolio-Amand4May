@@ -23,6 +23,12 @@
         extend: {
           colors: {
             "primary": "#ff085b",
+            // Fundo de botão com texto branco (o #ff085b tem pouco contraste com branco)
+            "primary-strong": "#e00050",
+            // Texto corrido (parágrafos e descrições); o rosa fica para títulos, etiquetas, tags, botões e links
+            "body": "#d9c5cd",
+            // Texto secundário, mais suave
+            "muted": "#b9a3ad",
             "background-light": "#f8f5f6",
             "background-dark": "#230f16",
           },
@@ -383,7 +389,7 @@
           <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/70">Sobre mim</p>
           <h2 class="mt-2 sm:mt-4 text-2xl sm:text-3xl md:text-5xl font-black leading-tight uppercase text-primary">
             Amanda Mayumi</h2>
-          <p class="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-primary/80 leading-relaxed">
+          <p class="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-body leading-relaxed">
             Tenho 21 anos, gosto muito de tecnologia e de aprender algo novo todos os dias, transformando ideias em
             projetos pessoais. Nos meus momentos livres, gosto de desenhar, jogos competitivos, aprender sobre os
             mistérios do universo ou estudar novas tecnologias.</p>
@@ -392,12 +398,12 @@
           <div>
             <p class="text-sm uppercase tracking-[0.25em] text-primary/60 font-bold">Profissionalmente</p>
             <div
-              class="mt-4 rounded-2xl border border-primary/20 bg-background-light/60 dark:bg-background-dark/40 p-5 md:p-6 text-primary/85 leading-relaxed">
+              class="mt-4 rounded-2xl border border-primary/20 bg-background-light/60 dark:bg-background-dark/40 p-5 md:p-6 text-body leading-relaxed">
               Estudante de Engenharia da Computação com foco em Desenvolvimento de Software Full Stack. Possui
               experiência em desenvolvimento e manutenção de aplicações web com React e Django, atuando em front-end e
-              back-end. Também tem experiência em Python para Visão Computacional e IA (<a id="maia"
+              back-end. Também tem experiência em Python para Visão Computacional e IA (<a id="maia" class="font-semibold text-primary underline underline-offset-4"
                 href="http://lince.facens.br/maia-mobilidade-aplicada-e-inteligencia-artificial/">MAIA Facens</a>) e em
-              desenvolvimento de firmware em C/C++ para microcontroladores na equipe <a id="v8"
+              desenvolvimento de firmware em C/C++ para microcontroladores na equipe <a id="v8" class="font-semibold text-primary underline underline-offset-4"
                 href="https://lince.facens.br/v8-racing/">V8 Racing</a> (Fórmula SAE). Proficiente em React.js, Node.js,
               Java, JavaScript, HTML/CSS e Python, busca oportunidades para aplicar raciocínio lógico e evoluir
               tecnicamente no desenvolvimento de software.
@@ -582,24 +588,24 @@
             <div>
               <h3 class="text-2xl sm:text-3xl md:text-4xl font-black uppercase text-primary" data-modal-title>Projeto
               </h3>
-              <p class="mt-2 sm:mt-4 text-sm sm:text-base text-primary/80 leading-relaxed" data-modal-description>
+              <p class="mt-2 sm:mt-4 text-sm sm:text-base text-body leading-relaxed" data-modal-description>
                 Descrição do projeto.</p>
             </div>
             <div class="flex flex-wrap gap-3" data-modal-tags></div>
             <!-- Meu papel (só aparece se o projeto tiver "role") -->
-            <div class="hidden rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-primary/75 leading-relaxed"
+            <div class="hidden rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-body leading-relaxed"
               data-modal-role-box>
               <p class="font-bold uppercase tracking-[0.2em] text-primary/60">Meu papel</p>
               <p class="mt-2" data-modal-role></p>
             </div>
             <!-- Botões de ação (só aparecem se o projeto tiver "links") -->
             <div class="hidden flex-col sm:flex-row sm:flex-wrap gap-3" data-modal-links></div>
-            <div class="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-primary/75 leading-relaxed"
+            <div class="rounded-2xl border border-primary/20 bg-primary/5 p-4 text-sm text-body leading-relaxed"
               data-modal-repo-box>
               <p class="font-bold uppercase tracking-[0.2em] text-primary/60">Repositório</p>
               <a class="mt-2 inline-flex items-center gap-2 text-primary font-bold underline decoration-primary decoration-2 underline-offset-4 hover:decoration-primary"
                 data-modal-repo href="#" target="_blank" rel="noreferrer">Abrir repositório</a>
-              <p class="mt-3 text-primary/60">A imagem principal mostra a tela inteira, e as miniaturas abaixo permitem
+              <p class="mt-3 text-muted">A imagem principal mostra a tela inteira, e as miniaturas abaixo permitem
                 ver outras partes do projeto.</p>
             </div>
           </div>
@@ -615,18 +621,18 @@
         <div>
           <p class="text-xs font-bold tracking-[0.3em] uppercase text-primary/60">Resume</p>
           <h2 class="mt-3 text-2xl sm:text-3xl md:text-5xl font-black uppercase text-primary">Meu currículo</h2>
-          <p class="mt-3 sm:mt-4 text-sm sm:text-base text-primary/75 leading-relaxed">Aqui você encontra meu currículo
+          <p class="mt-3 sm:mt-4 text-sm sm:text-base text-body leading-relaxed">Aqui você encontra meu currículo
             com minha experiência, formação, tecnologias e projetos que marcaram minha trajetória como desenvolvedora.
           </p>
         </div>
         <div class="flex flex-col gap-4">
-          <a class="inline-flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-primary/30 bg-primary text-background-light font-bold uppercase tracking-[0.2em] shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.01] transition-transform"
+          <a class="inline-flex items-center justify-between gap-4 px-5 py-4 rounded-2xl border border-primary-strong bg-primary-strong text-white font-bold uppercase tracking-[0.2em] shadow-[0_0_25px_rgba(255,8,91,0.25)] hover:scale-[1.01] transition-transform"
             href="./curriculo.pdf" download>
             <span>Baixar PDF</span>
             <span>↗</span>
           </a>
           <div
-            class="rounded-2xl border border-primary/20 bg-background-light/70 dark:bg-background-dark/40 p-5 text-primary/80 leading-relaxed">
+            class="rounded-2xl border border-primary/20 bg-background-light/70 dark:bg-background-dark/40 p-5 text-body leading-relaxed">
             • 🎓 Engenharia da Computação (FACENS) <br>
             • 💼 Experiência em Desenvolvimento Full Stack<br>
             • ⚛️ React • Node.js • Django • Python<br>
@@ -993,7 +999,7 @@
       <span class="w-4 h-4 rounded-full bg-primary shadow-[0_0_15px_rgba(255,8,91,0.8)] mb-4 flex-shrink-0"></span>
       <div class="w-full rounded-2xl border border-primary/25 bg-primary/5 p-4 text-center h-full">
         <p class="text-sm font-bold text-primary uppercase leading-snug">${step.title}</p>
-        <p class="mt-2 text-xs text-primary/70 leading-relaxed">${step.description}</p>
+        <p class="mt-2 text-sm text-body leading-relaxed">${step.description}</p>
       </div>
     </div>
   </div>
